@@ -43,9 +43,13 @@ NOTE: I TRIED TO ALSO USE SOIL DATA WITH THE STATIC TERRAIN DATA, BUT IN THE END
 - **Google Earth Engine** (GEE Python API)
 - **Satellite Data:** Copernicus, MODIS, CHIRPS, GPM (NASA)
 
-#WEBSITE: https://landslide-ai-india-japan.streamlit.app/
+# WEBSITE: https://landslide-ai-india-japan.streamlit.app/
 
-##LIMITATIONS
+## LIMITATIONS
 - Current version produces a snapshot of  fixed date. Automated scheduling has not been set up.
 - Study area limited: Model was trained on data from India and Japan only. Performance in other regions is untested.
-- Model was evaluated using random test/train split. Landslide points are generally clustered, near points can appear in both training data and test data. This likely inflates the accuracy reported.
+- Model was evaluated using random stratified split. Landslide points are generally clustered, near points can appear in both training data and test data. This likely inflates the accuracy reported due to spatial leakage.
+
+# PLANNED FIX
+- GroupKFold with 0.1° grid cells as spatial groups, so
+entire regions go to train OR test.
